@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 Review — Healthy Lifestyle: Eating Habits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f1e8; --card:#fffdf6; --ink:#263238; --muted:#6b6f7b;
+  --coral:#d9412b; --mustard:#f2a93b; --teal:#4c8c3a; --green:#2e8b4e; --red:#d64545;
+  --line:#e6dccb; --soft:#fbf3e6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);
+  background-image:linear-gradient(90deg,rgba(217,65,43,.045) 50%,transparent 50%),linear-gradient(rgba(217,65,43,.045) 50%,transparent 50%);background-size:44px 44px;font-size:18px;line-height:1.55}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:rgba(246,239,227,.93);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+.hwrap{max-width:1120px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:Fraunces,serif;font-weight:800;font-size:19px;line-height:1.15}
+.brand small{display:block;font-family:Nunito;font-weight:800;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.map{display:flex;gap:7px;flex:1;justify-content:center;flex-wrap:wrap}
+.dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:19px;transition:.2s;padding:0}
+.dot:hover{transform:translateY(-2px)}
+.dot.on{border-color:var(--coral);transform:scale(1.14);box-shadow:0 0 0 4px #e4572e26}
+.dot.done{background:#e3f3e9;border-color:var(--green)}
+.score{font-weight:900;background:var(--ink);color:#fff;border-radius:999px;padding:7px 15px;white-space:nowrap}
+.score b{color:var(--mustard)}
+main{max-width:920px;margin:26px auto 80px;padding:0 18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 30px;box-shadow:0 8px 0 var(--line);margin-bottom:26px;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:Fraunces,serif;margin:0 0 10px;line-height:1.15}
+h1{font-size:44px}
+h2{font-size:30px}
+h3{font-size:21px}
+.kicker{font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.muted{color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:3px 11px;margin:0 6px 6px 0}
+.btn{border:none;border-radius:14px;padding:12px 22px;font-weight:900;background:var(--coral);color:#fff;box-shadow:0 4px 0 #9e2c1c;transition:.12s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9e2c1c}
+.btn.alt{background:var(--ink);box-shadow:0 4px 0 #0e1527}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.right{justify-content:flex-end}
+.mt{margin-top:18px}
+input.name{font:inherit;font-weight:700;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;min-width:260px}
+input.name:focus{outline:none;border-color:var(--coral)}
+
+/* intro */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.polaroids{position:relative;height:250px}
+.pol{position:absolute;width:150px;background:#fff;padding:10px 10px 30px;border-radius:4px;box-shadow:0 10px 25px #0002;text-align:center;font-size:60px}
+.pol span{display:block;font-family:Fraunces,serif;font-size:13px;margin-top:4px}
+.pol:nth-child(1){left:0;top:20px;transform:rotate(-8deg)}
+.pol:nth-child(2){left:95px;top:0;transform:rotate(5deg)}
+.pol:nth-child(3){left:45px;top:105px;transform:rotate(-2deg)}
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.plan div{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:10px;font-size:14px;font-weight:700}
+.plan div em{display:block;font-style:normal;font-size:22px}
+
+/* step */
+.stephead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.progress{height:10px;background:#efe5d4;border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--mustard),var(--coral));border-radius:99px;transition:width .4s}
+.q{font-size:24px;font-weight:800;margin:6px 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts.five{grid-template-columns:repeat(5,1fr)}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:800;text-align:left;transition:.15s;box-shadow:0 3px 0 var(--line)}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{background:#e3f3e9;border-color:var(--green);box-shadow:0 3px 0 #b9dfc8}
+.opt.bad{background:#fbe6e6;border-color:var(--red);box-shadow:0 3px 0 #efc0c0;animation:shake .35s}
+.opt.lock{pointer-events:none}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{margin-top:16px;border-radius:14px;padding:12px 16px;font-weight:700;display:none}
+.feedback.show{display:block;animation:pop .25s}
+.feedback.good{background:#e3f3e9;color:#1d6b3e}
+.feedback.wrong{background:#fdeeee;color:#9b2c2c}
+.rule{background:var(--soft);border-left:6px solid var(--mustard);border-radius:12px;padding:16px 20px;margin:12px 0}
+.ua{font-size:15px;color:#5a4a2f;background:#fff4dc;border-radius:10px;padding:8px 12px;margin-top:8px}
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px;background:#fff;border-radius:12px;overflow:hidden}
+.t th,.t td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.t th{background:var(--ink);color:#fff;font-weight:800}
+.t td b{color:var(--coral)}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.mi{background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700;text-align:left;font-size:16px;transition:.15s}
+.mi.sel{border-color:var(--coral);background:#fff0ea}
+.mi.done{background:#e3f3e9;border-color:var(--green);pointer-events:none;opacity:.85}
+.mi.bad{animation:shake .35s;border-color:var(--red)}
+
+/* chips & gaps */
+.pool{display:flex;flex-wrap:wrap;gap:9px;padding:14px;background:var(--soft);border-radius:14px;border:2px dashed var(--line);margin-bottom:16px;position:sticky;top:72px;z-index:3}
+.wchip{background:var(--ink);color:#fff;border:none;border-radius:999px;padding:7px 15px;font-weight:800}
+.wchip.used{opacity:.2;pointer-events:none}
+.sent{padding:10px 0;border-bottom:1px dashed var(--line);font-size:18px}
+.gap{display:inline-block;min-width:130px;border:none;border-bottom:3px solid var(--coral);background:#fff3ee;border-radius:8px 8px 0 0;padding:2px 10px;font-weight:800;text-align:center;margin:0 3px}
+.gap.active{background:#ffe1d4;outline:2px solid var(--coral)}
+.gap.ok{border-color:var(--green);background:#e3f3e9}
+.gap.bad{border-color:var(--red);background:#fbe6e6}
+.gap .fix{display:block;font-size:13px;color:var(--green)}
+select.sel{font:inherit;font-weight:800;padding:3px 8px;border-radius:9px;border:2px solid var(--coral);background:#fff3ee;color:var(--ink);margin:2px 3px}
+select.sel.ok{border-color:var(--green);background:#e3f3e9}
+select.sel.bad{border-color:var(--red);background:#fbe6e6}
+.fixnote{font-size:13px;font-weight:800;color:var(--green);margin-right:4px}
+.story{font-size:19px;line-height:2.15;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px 22px}
+.story h3{margin-bottom:4px}
+
+/* tiles */
+.src{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700;margin-bottom:14px}
+.src small{display:block;font-weight:900;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.build{min-height:62px;border:2.5px dashed var(--coral);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;background:#fff8f4;margin-bottom:14px}
+.build.ok{border-color:var(--green);background:#eef8f2;border-style:solid}
+.build.bad{border-color:var(--red);background:#fdeeee;border-style:solid}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:7px 13px;font-weight:800;box-shadow:0 3px 0 var(--ink)}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+
+/* speed */
+.timer{font-family:Fraunces,serif;font-size:54px;font-weight:800;text-align:center}
+.timer.low{color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+
+/* finish */
+.stage-done{text-align:center}
+.stage-done .big{font-size:76px}
+.stars{font-size:38px;letter-spacing:4px}
+.album{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:18px 0}
+.album .pol{position:static;width:118px;font-size:42px;padding:8px 8px 22px}
+.album .pol.locked{filter:grayscale(1);opacity:.35}
+.album .pol:nth-child(odd){transform:rotate(-4deg)}
+.album .pol:nth-child(even){transform:rotate(4deg)}
+.res td:last-child{text-align:right;font-weight:900}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.hint{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:10px}
+@media (max-width:720px){
+  h1{font-size:32px}.hero{grid-template-columns:1fr}.polaroids{display:none}
+  .plan{grid-template-columns:repeat(2,1fr)}.opts,.opts.three{grid-template-columns:1fr}.opts.five{grid-template-columns:repeat(3,1fr)}
+  .match{grid-template-columns:1fr}.card{padding:20px}.q{font-size:20px}.pool{top:120px}
+}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<header>
+  <div class="hwrap">
+    <div class="brand"><small>Pair 2 of 5 · Final test revision</small>Unit 2 · Eating Habits</div>
+    <nav class="map" id="map"></nav>
+    <div class="score" id="score">⭐ <b>0</b> pts</div>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+/* ============ DATA ============ */
+const SECTIONS = [
+{ id:"cook", icon:"🔪", title:"Kitchen Actions", min:8, sticker:"🔪",
+  intro:"Cooking verbs from Vocabulary Builder A. What does the chef do?",
+  steps:[
+   {type:"rule", html:`<h3>Chef's dictionary</h3>
+     <div class="rule">
+     <b>peel</b> — remove the skin · <b>grate</b> — rub into small pieces · <b>chop</b> — cut into small pieces · <b>slice</b> — cut into thin flat pieces<br>
+     <b>stir</b> — move a spoon round and round · <b>beat</b> — mix quickly (eggs, cream) · <b>mix</b> — put together · <b>pour</b> — make liquid flow<br>
+     <b>bake</b> — in the oven · <b>fry</b> — in hot oil · <b>grill</b> — under / over strong direct heat · <b>steam</b> — over boiling water<br>
+     <b>poach</b> — cook gently in hot water (eggs, fish) · <b>blanch</b> — put in boiling water for a very short time</div>
+     <div class="ua">🇺🇦 peel — чистити · grate — терти · chop — дрібно різати · slice — нарізати скибками · stir — помішувати · beat — збивати · pour — наливати · bake — пекти · steam — готувати на пару · poach — варити без шкарлупи / в гарячій воді · blanch — бланшувати</div>`},
+   {type:"mcq", title:"What is the chef doing?", items:[
+     {q:"🥔 You take the skin off a potato with a knife. You…", o:["peel it","grate it","slice it","poach it"], a:0},
+     {q:"🧀 You rub cheese against a metal tool to get tiny pieces. You…", o:["grate it","chop it","beat it","stir it"], a:0},
+     {q:"🍲 You move a spoon round and round in the soup. You…", o:["stir it","pour it","beat it","mix it up"], a:0},
+     {q:"🥚 You mix eggs very quickly with a fork. You…", o:["beat them","stir them","grate them","blanch them"], a:0},
+     {q:"🧅 You cut an onion into very small pieces. You…", o:["chop it","peel it","slice it","grate it"], a:0},
+     {q:"🍞 You cut bread into thin flat pieces. You…", o:["slice it","chop it","grate it","peel it"], a:0},
+     {q:"🥛 You make milk flow from a jug into a glass. You…", o:["pour it","stir it","steam it","beat it"], a:0},
+     {q:"🥦 You cook broccoli over boiling water, not in it. You…", o:["steam it","fry it","bake it","grill it"], a:0},
+     {q:"🍳 You cook an egg without its shell in gently boiling water. You…", o:["poach it","fry it","beat it","bake it"], a:0},
+     {q:"🎂 You cook a cake in the oven. You…", o:["bake it","grill it","steam it","fry it"], a:0},
+     {q:"🥩 You cook a steak over the strong heat of a barbecue. You…", o:["grill it","poach it","steam it","blanch it"], a:0},
+     {q:"🥬 You put vegetables into boiling water for just one minute. You…", o:["blanch them","bake them","grate them","beat them"], a:0}
+   ]}
+  ]},
+{ id:"taste", icon:"👅", title:"Taste Test", min:8, sticker:"👅",
+  intro:"Adjectives that describe food (Vocabulary Builder B). Click a word, then its meaning.",
+  steps:[
+   {type:"match", title:"Round 1 — bad news on the plate", pairs:[
+     ["bland","lacking in flavour, without taste"],
+     ["stodgy","heavy and fattening"],
+     ["tough","difficult to chew"],
+     ["sickly","much too sweet"],
+     ["greasy","cooked in too much fat or oil"],
+     ["stale","not fresh any more (bread, biscuits)"]]},
+   {type:"match", title:"Round 2 — what kind of food is it?", pairs:[
+     ["raw","not cooked at all"],
+     ["rich","containing a lot of butter, cream or eggs"],
+     ["plain","prepared in a simple way, not rich"],
+     ["tender","soft and easy to cut and chew"],
+     ["savoury","salty or spicy, not sweet"],
+     ["overripe","(of fruit) too soft, past its best"]]},
+   {type:"mcq", title:"Yummy or yucky? Is the word positive or negative?", fixed:true, items:[
+     {q:"mouthwatering", o:["😋 positive","🤢 negative"], a:0},
+     {q:"mouldy", o:["😋 positive","🤢 negative"], a:1},
+     {q:"juicy", o:["😋 positive","🤢 negative"], a:0},
+     {q:"overcooked", o:["😋 positive","🤢 negative"], a:1},
+     {q:"finger-licking", o:["😋 positive","🤢 negative"], a:0},
+     {q:"stodgy", o:["😋 positive","🤢 negative"], a:1},
+     {q:"lip-smacking", o:["😋 positive","🤢 negative"], a:0},
+     {q:"stale", o:["😋 positive","🤢 negative"], a:1}
+   ]}
+  ]},
+{ id:"habits", icon:"😋", title:"Eating Habits", min:10, sticker:"🍔",
+  intro:"How we eat and drink, and phrases about diet (Vocabulary Builder C and D).",
+  steps:[
+   {type:"chips", title:"How do they eat?", hint:"Click a gap, then a word. Click a filled gap to clear it. One word is extra.",
+     pool:["sip","nibble","gobbled","Chew","swallow","munching","stir"],
+     items:[
+      {t:"The tea is very hot — don't drink it fast, just ___ it.", a:"sip"},
+      {t:"I'm not very hungry. I'll just ___ on a biscuit.", a:"nibble"},
+      {t:"He was so hungry that he ___ his burger in two minutes.", a:"gobbled"},
+      {t:"___ your food well before you swallow it!", a:"Chew"},
+      {t:"This pill is so big that it's hard to ___ .", a:"swallow"},
+      {t:"The kids were sitting on the sofa, ___ crisps and watching TV.", a:"munching"}
+     ]},
+   {type:"chips", title:"Diet talk", hint:"Complete the sentences with the words from the box. One word is extra.",
+     pool:["pile","shed","quench","play","run","resist","pigged","puckish","skip","craving","eat"],
+     items:[
+      {t:"I've started to ___ on the pounds, so I'm cutting down on snacks.", a:"pile"},
+      {t:"Kyle is seeing a dietician because he needs to ___ a few pounds.", a:"shed"},
+      {t:"There's nothing better than cold water to ___ your thirst.", a:"quench"},
+      {t:"Yo-yo dieting can ___ havoc with your metabolism.", a:"play"},
+      {t:"If you eat junk food every day, you ___ the risk of getting ill.", a:"run"},
+      {t:"Some people just can't ___ the urge to eat sweets.", a:"resist"},
+      {t:"At the party we ___ out on pizza and cola. Never again!", a:"pigged"},
+      {t:"I'm feeling a bit ___ . Is there anything to eat in the fridge?", a:"puckish"},
+      {t:"I was so busy at school that I had to ___ lunch.", a:"skip"},
+      {t:"I have a terrible ___ for chocolate every evening.", a:"craving"}
+     ]}
+  ]},
+{ id:"idioms", icon:"🍰", title:"Food Idioms & Tricky Words", min:10, sticker:"🍰",
+  intro:"English is full of food! What do these idioms really mean?",
+  steps:[
+   {type:"mcq", title:"What does the idiom mean?", items:[
+     {q:"Horror films are not my cup of tea.", o:["I don't like them.","I'm not responsible for them.","I watch them with tea."], a:0},
+     {q:"Her speech gave us food for thought.", o:["It gave us a lot to think about.","It made us hungry.","It was very boring."], a:0},
+     {q:"Don't worry, the test will be a piece of cake.", o:["It will be very easy.","It will be enjoyable.","It will be short."], a:0},
+     {q:"My mum is the breadwinner in our family.", o:["She earns the main money.","She bakes the bread.","She works the hardest at home."], a:0},
+     {q:"Sorry, I've got a lot on my plate this week.", o:["I'm very busy.","I'm eating too much.","I'm enjoying life."], a:0},
+     {q:"That's a half-baked idea.", o:["It hasn't been thought through.","It's a ridiculous idea.","It's a great idea."], a:0},
+     {q:"Buttering me up will get you nowhere!", o:["Flattery won't help you.","Lies won't help you.","Cooking won't help you."], a:0},
+     {q:"Don't ask him, he's out to lunch most of the time.", o:["He's a bit crazy / not paying attention.","He's always eating.","He concentrates very hard."], a:0},
+     {q:"My little sister has got a sweet tooth.", o:["She loves sweet food.","She talks nicely to everyone.","She has a toothache."], a:0},
+     {q:"He works hard but gets paid peanuts.", o:["His salary is very low.","He gets lots of bonuses.","He is paid in food."], a:0}
+   ], cols:3},
+   {type:"mcq", title:"Don't mix them up! Choose the correct word", items:[
+     {q:"I know a fantastic ___ for mushroom soup.", o:["recipe","receipt","prescription"], a:0, why:"<b>recipe</b> — рецепт страви; <b>receipt</b> — чек; <b>prescription</b> — рецепт від лікаря."},
+     {q:"What are we having for ___? Ice cream?", o:["dessert","desert","dissert"], a:0, why:"<b>dessert</b> (два s) — десерт; <b>desert</b> — пустеля."},
+     {q:"I threw out the ___ and put the leftovers in the fridge.", o:["scraps","leftovers","remains"], a:0, why:"<b>scraps</b> — недоїдки, які викидають; <b>leftovers</b> — залишки, які доїмо завтра."},
+     {q:"Would you like a hot ___? Coffee or tea?", o:["beverage","drink","sip"], a:0, why:"<b>hot beverage</b> — гарячий напій (формально); <b>soft drink</b> — безалкогольний напій."},
+     {q:"Black coffee is too ___ for me.", o:["bitter","sharp","sour"], a:0, why:"<b>bitter</b> — гіркий; лимон має <b>sharp</b> або <b>sour</b> смак."},
+     {q:"First ___ the eggs into a bowl, then beat them.", o:["crack","beat","grate"], a:0},
+     {q:"Meat that doesn't have a lot of fat is called ___ meat.", o:["lean","unfat","thin"], a:0},
+     {q:"I once got food ___ from eating raw fish.", o:["poisoning","poison","poisonous"], a:0}
+   ], cols:3}
+  ]},
+{ id:"tags", icon:"❓", title:"Question Tags", min:15, sticker:"❓",
+  intro:"Little questions at the end of a sentence: …, isn't it? …, don't you?",
+  steps:[
+   {type:"rule", html:`<h3>Question Tags</h3>
+    <table class="t"><tr><th>Rule</th><th>Example</th></tr>
+    <tr><td>positive sentence → <b>negative</b> tag</td><td>You like pizza, <b>don't you</b>?</td></tr>
+    <tr><td>negative sentence → <b>positive</b> tag</td><td>She doesn't eat meat, <b>does she</b>?</td></tr>
+    <tr><td><b>never, nobody, nothing, hardly</b> = negative → positive tag</td><td>He never cooks, <b>does he</b>? · Nobody came, <b>did they</b>?</td></tr>
+    <tr><td><b>I am</b> → <b>aren't I</b></td><td>I'm a good cook, <b>aren't I</b>?</td></tr>
+    <tr><td><b>Let's</b> → <b>shall we</b></td><td>Let's have coffee, <b>shall we</b>?</td></tr>
+    <tr><td>imperative → <b>will you / would you</b></td><td>Pass the salt, <b>will you</b>?</td></tr>
+    <tr><td><b>There is</b> → <b>isn't there</b></td><td>There's some cake left, <b>isn't there</b>?</td></tr>
+    <tr><td>had better → <b>hadn't</b></td><td>We'd better go, <b>hadn't we</b>?</td></tr></table>
+    <div class="rule"><b>Why do we use them?</b> To get a reply · to check that something is true · to ask politely (<i>I couldn't borrow your recipe book, <b>could I</b>?</i>) · to make what we say stronger (<i>She really enjoys cooking, Jane <b>does</b>.</i>)</div>
+    <div class="ua">🇺🇦 Розділове питання (question tag) — це «хвостик» типу «чи не так?», «так?». Якщо речення стверджувальне — хвостик заперечний, і навпаки.</div>`},
+   {type:"mcq", title:"Add the tag!", items:[
+     {q:"Let's have lunch together, ___?", o:["shall we","will we","don't we"], a:0},
+     {q:"You don't eat meat, ___?", o:["do you","don't you","are you"], a:0},
+     {q:"She has never tried sushi, ___?", o:["has she","hasn't she","did she"], a:0, why:"<b>never</b> makes the sentence negative → positive tag."},
+     {q:"I'm a great cook, ___?", o:["aren't I","am not I","don't I"], a:0},
+     {q:"Pass me the salt, ___?", o:["will you","do you","shall you"], a:0},
+     {q:"Nobody likes burnt toast, ___?", o:["do they","does he","don't they"], a:0, why:"<b>nobody</b> → positive tag with <b>they</b>."},
+     {q:"I don't suppose I could pay by card, ___?", o:["could I","couldn't I","do I"], a:0, why:"Polite request: the tag goes with <b>could I</b>, not with <i>suppose</i>."},
+     {q:"So your cousins came to the party after all, ___?", o:["didn't they","did they","weren't they"], a:0},
+     {q:"He shouldn't eat so much chocolate, ___?", o:["should he","shouldn't he","does he"], a:0},
+     {q:"She really enjoys cooking, Jane ___.", o:["does","doesn't","is"], a:0, why:"Reinforcing tag: positive + positive — just to make the statement stronger."},
+     {q:"We'd better leave now, ___?", o:["hadn't we","wouldn't we","didn't we"], a:0, why:"<b>'d better</b> = <b>had</b> better."},
+     {q:"There's some cake left, ___?", o:["isn't there","isn't it","aren't there"], a:0},
+     {q:"The kids would love an ice cream, ___?", o:["wouldn't they","won't they","didn't they"], a:0},
+     {q:"Those boys need to cut down on junk food, ___?", o:["don't they","needn't they","do they"], a:0}
+   ], cols:3}
+  ]},
+{ id:"tenses", icon:"⏳", title:"Tense Forms Review", min:15, sticker:"⏳",
+  intro:"Present Perfect or Present Perfect Continuous? And all the other tenses in one text.",
+  steps:[
+   {type:"rule", html:`<h3>Present Perfect vs Present Perfect Continuous</h3>
+    <table class="t"><tr><th></th><th>Present Perfect<br>have / has + V3</th><th>Present Perfect Continuous<br>have / has been + V-ing</th></tr>
+    <tr><td>Focus</td><td><b>result</b> — what is done</td><td><b>process</b> — how long</td></tr>
+    <tr><td>Question</td><td>How many / how much?</td><td>How long?</td></tr>
+    <tr><td>Example</td><td>I <b>have baked</b> three cakes.</td><td>I <b>have been baking</b> all morning.</td></tr>
+    <tr><td>Evidence</td><td></td><td>You're covered in flour! <b>Have you been baking</b>?</td></tr></table>
+    <div class="rule">⚠️ State verbs (<b>know, have</b> = own, <b>like, love, be, believe</b>) are not used in the Continuous: <i>I <b>have known</b> him for years</i>, not <s>have been knowing</s>.<br>
+    Finished time (<b>yesterday, last year, in 2010, ago</b>) → <b>Past Simple</b>: <i>We <b>ate</b> out yesterday.</i></div>
+    <div class="ua">🇺🇦 Present Perfect — важливий результат («я вже спік три торти»). Present Perfect Continuous — важливий процес і тривалість («я печу з самого ранку»).</div>`},
+   {type:"mcq", title:"Choose the correct tense", items:[
+     {q:"I ___ how to make pizza, and now I make it every Friday.", o:["have learnt","have been learning","learn"], a:0, why:"Result: now I can do it."},
+     {q:"How long ___ these prawns? They look completely dry!", o:["have you been frying","have you fried","do you fry"], a:0, why:"<b>How long</b> + process → Continuous."},
+     {q:"Frank ___ three cookery books this month.", o:["has bought","has been buying","buys"], a:0, why:"<b>three</b> = how many → Present Perfect."},
+     {q:"You're covered in flour! ___?", o:["Have you been baking","Have you baked","Did you bake"], a:0, why:"Visible evidence of a recent activity."},
+     {q:"The soup ___ for two hours. I think it's ready.", o:["has been simmering","has simmered","simmers"], a:0},
+     {q:"I ___ five cups of coffee today. No more!", o:["have drunk","have been drinking","am drinking"], a:0},
+     {q:"I ___ Anna since we were at school.", o:["have known","have been knowing","know"], a:0, why:"<b>know</b> is a state verb — no Continuous."},
+     {q:"Yesterday we ___ at a new Italian restaurant.", o:["ate","have eaten","have been eating"], a:0, why:"<b>yesterday</b> → Past Simple."},
+     {q:"Look! The chef ___ the cake with strawberries.", o:["is decorating","decorates","has decorated"], a:0},
+     {q:"Next Saturday we ___ a barbecue. Everything is planned.", o:["are having","have","had"], a:0, why:"Fixed future arrangement → Present Continuous."}
+   ], cols:3},
+   {type:"selects", title:"Put the verbs in the correct tense (active or passive)",
+    text:`<h3>🍔 Fast Food: Then and Now</h3>
+    The first hamburger restaurants {0} in the USA at the beginning of the 20th century.
+    Since then, fast food {1} part of everyday life all over the world.
+    Today, millions of burgers {2} every single day.
+    At the moment, nutritionists {3} how junk food affects teenagers' health.
+    Recently, many fast-food chains {4} to offer salads and fresh juices.
+    Last year, our school canteen {5} selling fizzy drinks, and next year healthy menus {6} in all schools of our city.
+    My friend Max {7} junk food for three months now, and he says he {8} better than ever!`,
+    gaps:[
+     {o:["opened","have opened","were opened"],a:0},
+     {o:["has become","became","is becoming"],a:0},
+     {o:["are sold","sell","are selling"],a:0},
+     {o:["are studying","study","have studied"],a:0},
+     {o:["have started","started","are started"],a:0},
+     {o:["stopped","has stopped","was stopped"],a:0},
+     {o:["will be introduced","will introduce","are introducing"],a:0},
+     {o:["hasn't eaten","doesn't eat","didn't eat"],a:0},
+     {o:["has never felt","never felt","is never feeling"],a:0}
+    ]}
+  ]},
+{ id:"zno", icon:"📝", title:"ZNO Practice", min:15, sticker:"🎓",
+  intro:"Use of English in the test format + restaurant review words.",
+  steps:[
+   {type:"selects", title:"Task 1. Read the text and choose the correct item (A–D)",
+    text:`<h3>🫒 The Secret of the Cretan Diet</h3>
+    People on the Greek island of Crete are among the healthiest in Europe, and experts say the secret {0} in their diet.
+    Cretans {1} almost three times as much olive oil as northern Europeans.
+    Instead of {2} butter on their bread, they dip it into a bowl of oil.
+    They also have a low {3} of meat and dairy products and eat plenty of fresh vegetables.
+    Research has shown that olive oil can greatly {4} the level of cholesterol in the blood.
+    As a {5}, heart disease is much less common on the island.
+    However, it is {6} that people in colder countries will change their eating {7} overnight.
+    Doctors advise them to {8} down on animal fats and add a little olive oil to the food they are {9} to.`,
+    letters:true,
+    gaps:[
+     {o:["lies","stays","sits","puts"],a:0},
+     {o:["consume","digest","absorb","spend"],a:0},
+     {o:["spreading","covering","pouring","painting"],a:0},
+     {o:["intake","input","income","uptake"],a:0},
+     {o:["reduce","drop","fall","decline"],a:0},
+     {o:["result","effect","reason","cause"],a:0},
+     {o:["unlikely","unable","unsure","improbably"],a:0},
+     {o:["habits","manners","customs","ways"],a:0},
+     {o:["cut","put","take","give"],a:0},
+     {o:["used","known","common","usual"],a:0}
+    ]},
+   {type:"chips", title:"Task 2. Complete the restaurant review", hint:"These words will help you write your own review! Two words are extra.",
+     pool:["atmosphere","menu","selection","starter","main","dessert","portions","service","priced","overpriced","desert"],
+     items:[
+      {t:"⭐ Bella Pasta is a family-style café with a cosy, informal ___ .", a:"atmosphere"},
+      {t:"It has a varied ___ with lots of home-cooked dishes.", a:"menu"},
+      {t:"There is also a wide ___ of cakes.", a:"selection"},
+      {t:"I had mushroom soup as a ___ ,", a:"starter"},
+      {t:"lasagne for the ___ course", a:"main"},
+      {t:"and tiramisu for ___ .", a:"dessert"},
+      {t:"The ___ were so generous that I couldn't finish my food.", a:"portions"},
+      {t:"The ___ was efficient and the waiters were really friendly.", a:"service"},
+      {t:"At 350 hryvnias, the meal was reasonably ___ . I'd recommend it!", a:"priced"}
+     ]}
+  ]},
+{ id:"speed", icon:"⚡", title:"Speed Round", min:5, sticker:"🏆",
+  intro:"90 seconds. 15 questions. How fast is your kitchen English?",
+  steps:[
+   {type:"speed", seconds:90, items:[
+     {q:"something small you eat before the main course", o:["appetizer","apricot","appetite"], a:0},
+     {q:"I've eaten too much — I'm…", o:["stuffed","complete","fulled"], a:0},
+     {q:"milk, cheese and yoghurt are … products", o:["dairy","diary","daily"], a:0},
+     {q:"mineral water without bubbles", o:["still","quiet","unsparkling"], a:0},
+     {q:"thin slices of ham and salami", o:["cold cuts","cold slices","cold pieces"], a:0},
+     {q:"full of vitamins and good for you", o:["nutritious","nutritional","nutrient"], a:0},
+     {q:"food that makes you put on weight", o:["fattening","fattened","fatted"], a:0},
+     {q:"a drink that contains no sugar is sugar-…", o:["free","gone","deprived"], a:0},
+     {q:"a steak that is cooked completely", o:["well done","well cooked","well made"], a:0},
+     {q:"fruit that has gone bad", o:["rotten","rot","rotted"], a:0},
+     {q:"Delicious! Can I have …? (more of the same dish)", o:["seconds","second","the second"], a:0},
+     {q:"a strong desire to eat something", o:["craving","carving","caring"], a:0},
+     {q:"food made in factories with additives", o:["processed food","produced food","proceeded food"], a:0},
+     {q:"the part of a cooker that heats your pan", o:["burner","fire","flame"], a:0},
+     {q:"a very serious problem of being too fat", o:["obesity","obeseness","overweightness"], a:0}
+   ]}
+  ]}
+];
+
+/* ============ STATE ============ */
+const st = { name:"", sec:-1, step:0, pts:{}, max:{}, done:{} };
+const app = document.getElementById("app");
+const $ = (h)=>{const d=document.createElement("div");d.innerHTML=h.trim();return d.firstElementChild;};
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+function stepMax(s){
+  switch(s.type){
+    case "mcq": case "speed": return s.items.length;
+    case "match": return s.pairs.length;
+    case "chips": return s.items.length;
+    case "selects": return s.gaps.length;
+    case "tiles": return s.items.length*2;
+    default: return 0;
+  }
+}
+SECTIONS.forEach(sec=>{ st.pts[sec.id]=0; st.max[sec.id]=sec.steps.reduce((t,s)=>t+stepMax(s),0); });
+const TOTALMAX = Object.values(st.max).reduce((a,b)=>a+b,0);
+
+function addPts(n){
+  const id=SECTIONS[st.sec].id; st.pts[id]+=n; renderScore();
+}
+function totalPts(){ return Object.values(st.pts).reduce((a,b)=>a+b,0); }
+function renderScore(){
+  const el=document.getElementById("score");
+  el.innerHTML=`⭐ <b>${totalPts()}</b> / ${TOTALMAX} pts`;
+}
+function renderMap(){
+  const m=document.getElementById("map"); m.innerHTML="";
+  SECTIONS.forEach((s,i)=>{
+    const b=document.createElement("button");
+    b.className="dot"+(i===st.sec?" on":"")+(st.done[s.id]?" done":"");
+    b.title=`${i+1}. ${s.title} (~${s.min} min)`; b.textContent=s.icon;
+    b.onclick=()=>{ if(!st.name){ const n=document.querySelector("#nm"); st.name=(n&&n.value.trim())||"Student"; } openSection(i); };
+    m.appendChild(b);
+  });
+}
+
+/* ============ SCREENS ============ */
+function intro(){
+  st.sec=-1; renderMap(); renderScore();
+  app.innerHTML="";
+  const c=$(`<section class="card">
+   <div class="hero">
+    <div>
+     <div class="kicker">11th grade · Revision before the final test</div>
+     <h1>Kitchen Challenge</h1>
+     <p>Unit 2 <b>“Healthy Lifestyle: Eating Habits”</b> (pp. 42–63). Cook your way through 8 stages, collect points and fill your recipe book with stickers. Bon appétit!</p>
+     <div class="row mt"><input id="nm" class="name" placeholder="Your name and surname" autocomplete="off">
+     <button class="btn" id="go">Start ▶</button></div>
+     <p class="muted" style="font-size:14px;margin-top:10px">⭐ You get a point only for the <b>first</b> answer — think before you click!</p>
+    </div>
+    <div class="polaroids"><div class="pol">🍳<span>cooking</span></div><div class="pol">🍰<span>idioms</span></div><div class="pol">❓<span>…isn't it?</span></div></div>
+   </div>
+   <div class="plan">${SECTIONS.map((s,i)=>`<div><em>${s.icon}</em>${i+1}. ${s.title}<br><span class="muted">~${s.min} min</span></div>`).join("")}</div>
+  </section>`);
+  app.appendChild(c);
+  const go=()=>{ st.name=document.getElementById("nm").value.trim()||"Student"; openSection(0); };
+  c.querySelector("#go").onclick=go;
+  c.querySelector("#nm").addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+}
+
+function openSection(i){
+  st.sec=i; st.step=0; renderMap();
+  const s=SECTIONS[i];
+  app.innerHTML="";
+  app.appendChild($(`<section class="card">
+    <div class="kicker">Stage ${i+1} of ${SECTIONS.length} · ~${s.min} min</div>
+    <h2>${s.icon} ${s.title}</h2><p class="muted" style="margin:0">${s.intro}</p></section>`));
+  showStep();
+  window.scrollTo({top:0});
+}
+
+function showStep(){
+  const s=SECTIONS[st.sec], step=s.steps[st.step];
+  const card=$(`<section class="card"></section>`);
+  app.appendChild(card);
+  const next=()=>{
+    const nb=$(`<div class="row right mt"><button class="btn alt">${st.step<s.steps.length-1?"Next task ▶":"Finish stage ✔"}</button></div>`);
+    card.appendChild(nb);
+    nb.querySelector("button").onclick=()=>{
+      nb.remove();
+      if(st.step<s.steps.length-1){ st.step++; showStep(); }
+      else stageDone();
+    };
+    nb.scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  RENDER[step.type](card, step, next);
+  if(st.step>0) card.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function stageDone(){
+  const s=SECTIONS[st.sec]; st.done[s.id]=true; renderMap();
+  const p=st.pts[s.id], m=st.max[s.id], r=m?p/m:1;
+  const stars=r>=.9?3:r>=.6?2:r>0?1:0;
+  app.innerHTML="";
+  const last=st.sec===SECTIONS.length-1;
+  const c=$(`<section class="card stage-done">
+     <div class="big">${s.sticker}</div>
+     <div class="kicker">Stage ${st.sec+1} complete</div>
+     <h2>${s.title}</h2>
+     <div class="stars">${"★".repeat(stars)}<span style="opacity:.2">${"★".repeat(3-stars)}</span></div>
+     <p style="font-size:22px;font-weight:900">${p} / ${m} points</p>
+     <p class="muted">${r>=.9?"Brilliant! You really know this.":r>=.6?"Good job! Look again at the red answers before the test.":"This topic needs more revision — try the stage again later."}</p>
+     <div class="row" style="justify-content:center">
+      <button class="btn ghost" id="again">↺ Try again</button>
+      <button class="btn" id="nx">${last?"See my recipe book 📒":"Next stage ▶"}</button></div>
+    </section>`);
+  app.appendChild(c);
+  c.querySelector("#again").onclick=()=>{ st.pts[s.id]=0; renderScore(); openSection(st.sec); };
+  c.querySelector("#nx").onclick=()=> last?finale():openSection(st.sec+1);
+  confetti(stars*40+30);
+}
+
+function finale(){
+  st.sec=-1; renderMap();
+  const tp=totalPts(), pct=Math.round(tp/TOTALMAX*100);
+  const grade12=Math.max(1,Math.round(tp/TOTALMAX*12));
+  app.innerHTML="";
+  const c=$(`<section class="card stage-done">
+    <div class="kicker">Mission complete</div>
+    <h1>${esc(st.name)}'s Recipe Book</h1>
+    <div class="album">${SECTIONS.map(s=>`<div class="pol ${st.done[s.id]?"":"locked"}">${s.sticker}<span>${s.title}</span></div>`).join("")}</div>
+    <p style="font-size:26px;font-weight:900;margin:6px 0">${tp} / ${TOTALMAX} points · ${pct}%</p>
+    <p class="muted">Approximate mark: <b>${grade12} / 12</b></p>
+    <table class="t res" style="max-width:520px;margin:14px auto">${SECTIONS.map(s=>`<tr><td>${s.icon} ${s.title}</td><td>${st.pts[s.id]} / ${st.max[s.id]}</td></tr>`).join("")}</table>
+    <div class="row" style="justify-content:center">
+      <button class="btn alt" id="cp">📋 Copy my result</button>
+      <button class="btn ghost" id="rs">↺ Start again</button></div>
+    <p class="muted" id="cpm" style="font-size:14px"></p>
+    <p class="muted" style="font-size:15px">Next time — Pair 3: <b>Hobbies and Interests</b> 🎨</p>
+  </section>`);
+  app.appendChild(c);
+  c.querySelector("#cp").onclick=()=>{
+    const txt=`${st.name} — Unit 2 Review (Pair 2): ${tp}/${TOTALMAX} (${pct}%). `+SECTIONS.map(s=>`${s.title}: ${st.pts[s.id]}/${st.max[s.id]}`).join("; ");
+    const ok=()=>c.querySelector("#cpm").textContent="Copied! Paste it into Google Classroom as your private comment.";
+    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(ok,()=>prompt("Copy this:",txt)); else prompt("Copy this:",txt);
+  };
+  c.querySelector("#rs").onclick=()=>{ SECTIONS.forEach(s=>{st.pts[s.id]=0;st.done[s.id]=false;}); intro(); };
+  confetti(220);
+}
+
+/* ============ TASK RENDERERS ============ */
+const RENDER = {
+ rule(card, step, next){ card.innerHTML=step.html; next(); },
+
+ mcq(card, step, next){
+  let i=0;
+  card.innerHTML=`<div class="stephead"><h3>${step.title}</h3><span class="chip" id="cnt"></span></div>
+   <div class="progress"><i style="width:0"></i></div><div id="body"></div>`;
+  const body=card.querySelector("#body"), bar=card.querySelector(".progress i"), cnt=card.querySelector("#cnt");
+  const cls=step.cols===3?"three":step.cols===5?"five":step.cols===1?"one":"";
+  const show=()=>{
+   const it=step.items[i];
+   cnt.textContent=`${i+1} / ${step.items.length}`;
+   bar.style.width=(i/step.items.length*100)+"%";
+   const order=step.fixed?it.o.map((_,k)=>k):shuffle(it.o.map((_,k)=>k));
+   body.innerHTML=`<div class="q">${it.q}</div><div class="opts ${cls}" ${step.cols===1?'style="grid-template-columns:1fr"':""}>
+     ${order.map(k=>`<button class="opt" data-k="${k}">${it.o[k]}</button>`).join("")}</div>
+     <div class="feedback"></div>`;
+   body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+     const k=+b.dataset.k, fb=body.querySelector(".feedback");
+     body.querySelectorAll(".opt").forEach(x=>{x.classList.add("lock"); if(+x.dataset.k===it.a) x.classList.add("ok");});
+     if(k===it.a){ addPts(1); fb.className="feedback show good"; fb.innerHTML="✅ Correct!"+(it.why?" "+it.why:""); miniBurst(b); }
+     else { b.classList.add("bad"); fb.className="feedback show wrong"; fb.innerHTML="❌ The answer is <b>"+it.o[it.a]+"</b>."+(it.why?" "+it.why:""); }
+     const nb=document.createElement("button"); nb.className="btn mt";
+     nb.textContent=i<step.items.length-1?"Next question →":"Done ✔";
+     fb.after(nb);
+     nb.onclick=()=>{ i++; if(i<step.items.length) show(); else { bar.style.width="100%"; body.innerHTML=`<p style="font-weight:800">✔ Task complete.</p>`; next(); } };
+     nb.focus({preventScroll:true});
+   });
+  };
+  show();
+ },
+
+ match(card, step, next){
+  card.innerHTML=`<div class="stephead"><h3>${step.title}</h3><span class="chip" id="cnt">0 / ${step.pairs.length}</span></div>
+   <p class="hint">Click a word, then its meaning.</p>
+   <div class="match"><div class="col" id="L"></div><div class="col" id="R"></div></div>`;
+  const L=card.querySelector("#L"), R=card.querySelector("#R"), cnt=card.querySelector("#cnt");
+  let sel=null, matched=0; const missed=new Set();
+  shuffle(step.pairs.map((p,k)=>k)).forEach(k=>{
+    const b=$(`<button class="mi" data-k="${k}">${step.pairs[k][0]}</button>`);
+    b.onclick=()=>{ L.querySelectorAll(".mi").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); sel=k; };
+    L.appendChild(b);
+  });
+  shuffle(step.pairs.map((p,k)=>k)).forEach(k=>{
+    const b=$(`<button class="mi" data-k="${k}">${step.pairs[k][1]}</button>`);
+    b.onclick=()=>{
+      if(sel===null) return;
+      const lb=L.querySelector(`[data-k="${sel}"]`);
+      if(sel===k){ lb.classList.remove("sel"); lb.classList.add("done"); b.classList.add("done");
+        if(!missed.has(k)) addPts(1); matched++; cnt.textContent=`${matched} / ${step.pairs.length}`; miniBurst(b); sel=null;
+        if(matched===step.pairs.length) next();
+      } else { missed.add(sel); b.classList.add("bad"); lb.classList.add("bad"); setTimeout(()=>{b.classList.remove("bad");lb.classList.remove("bad");},400); }
+    };
+    R.appendChild(b);
+  });
+ },
+
+ chips(card, step, next){
+  card.innerHTML=`<h3>${step.title}</h3><p class="hint">${(step.hint||"").replace("Click a filled gap to clear it. ","")} You see at once if you are right.</p>
+    <div class="pool"></div><div id="sents"></div><div id="res"></div>`;
+  const pool=card.querySelector(".pool"), sents=card.querySelector("#sents");
+  const state=step.items.map(()=>null); // null | {ok, w}
+  let active=0, ok=0;
+  const chipsEls={};
+  const nextActive=()=>{ const k=state.findIndex(v=>v===null); return k<0?null:k; };
+  shuffle(step.pool).forEach(w=>{ const b=$(`<button class="wchip">${w}</button>`); chipsEls[w]=b; pool.appendChild(b);
+    b.onclick=()=>{
+      if(active===null) return;
+      const it=step.items[active];
+      if(w===it.a){ state[active]={ok:true,w}; ok++; addPts(1); b.classList.add("used"); }
+      else { state[active]={ok:false,w}; if(chipsEls[it.a]) chipsEls[it.a].classList.add("used"); }
+      const k=active; active=nextActive(); draw();
+      const g=sents.querySelector(`[data-k="${k}"]`); if(state[k].ok) miniBurst(g);
+      if(active===null) finish();
+    }; });
+  const draw=()=>{
+    sents.innerHTML=step.items.map((it,k)=>{
+      const s=state[k]; let g;
+      if(!s) g=`<button class="gap ${k===active?"active":""}" data-k="${k}">&nbsp;</button>`;
+      else if(s.ok) g=`<span class="gap ok" data-k="${k}">✔ ${s.w}</span>`;
+      else g=`<span class="gap bad" data-k="${k}"><s>${s.w}</s><span class="fix">${it.a}</span></span>`;
+      return `<div class="sent"><b>${k+1}.</b> ${it.t.replace("___",g)}</div>`; }).join("");
+    sents.querySelectorAll("button.gap").forEach(g=>g.onclick=()=>{ active=+g.dataset.k; draw(); });
+  };
+  const finish=()=>{
+    if(ok===step.items.length) confetti(60);
+    card.querySelector("#res").innerHTML=`<div class="feedback show ${ok===step.items.length?"good":"wrong"}">${ok} / ${step.items.length} correct</div>`;
+    next();
+  };
+  draw();
+ },
+
+ selects(card, step, next){
+  const L="ABCD";
+  let html=step.text;
+  step.gaps.forEach((g,k)=>{
+    const order=shuffle(g.o.map((_,j)=>j));
+    const sel=`<span class="fixnote" id="fx${k}"></span><select class="sel" data-k="${k}"><option value="">(${k+1}) ……</option>${
+      order.map((j,n)=>`<option value="${j}">${step.letters?L[n]+") ":""}${g.o[j]}</option>`).join("")}</select>`;
+    html=html.replace(`{${k}}`,sel);
+  });
+  card.innerHTML=`<h3>${step.title}</h3><p class="hint">Choose an answer in every gap — you see at once if you are right.</p><div class="story">${html}</div><div id="res"></div>`;
+  let ok=0, answered=0;
+  card.querySelectorAll("select.sel").forEach(s=>s.onchange=()=>{
+    if(s.value==="") return;
+    const k=+s.dataset.k, g=step.gaps[k]; s.disabled=true; answered++;
+    if(+s.value===g.a){ s.classList.add("ok"); ok++; addPts(1); miniBurst(s); }
+    else { s.classList.add("bad"); card.querySelector("#fx"+k).textContent="✔ "+g.o[g.a]; }
+    if(answered===step.gaps.length){
+      if(ok===step.gaps.length) confetti(60);
+      card.querySelector("#res").innerHTML=`<div class="feedback show ${ok===step.gaps.length?"good":"wrong"}">${ok} / ${step.gaps.length} correct</div>`;
+      next();
+    }
+  });
+ },
+
+ tiles(card, step, next){
+  let i=0;
+  card.innerHTML=`<div class="stephead"><h3>${step.title}</h3><span class="chip" id="cnt"></span></div>
+    <p class="hint">${step.hint}</p><div class="progress"><i></i></div><div id="body"></div>`;
+  const body=card.querySelector("#body"), cnt=card.querySelector("#cnt"), bar=card.querySelector(".progress i");
+  const toks=s=>s.replace(/\.$/,"").split(" ");
+  const show=()=>{
+    const it=step.items[i]; const ans=toks(it.ans);
+    cnt.textContent=`${i+1} / ${step.items.length}`; bar.style.width=(i/step.items.length*100)+"%";
+    let pool=shuffle(ans.concat(it.extra||[])).map((w,k)=>({w,k,used:false})); let built=[];
+    body.innerHTML=`<div class="src"><small>ACTIVE</small>${it.src}</div>
+      <div class="build"></div><div class="tiles"></div>
+      <div class="feedback"></div>
+      <div class="row right mt"><button class="btn ghost" id="clr">Clear</button><button class="btn" id="chk">Check ✔</button></div>`;
+    const B=body.querySelector(".build"), T=body.querySelector(".tiles");
+    const draw=()=>{
+      B.innerHTML=""; T.innerHTML="";
+      built.forEach((p,n)=>{ const b=$(`<button class="tile">${p.w}</button>`); b.onclick=()=>{ p.used=false; built.splice(n,1); draw(); }; B.appendChild(b); });
+      if(!built.length) B.innerHTML=`<span class="muted" style="padding:8px">Your passive sentence…</span>`;
+      pool.filter(p=>!p.used).forEach(p=>{ const b=$(`<button class="tile">${p.w}</button>`); b.onclick=()=>{ p.used=true; built.push(p); draw(); }; T.appendChild(b); });
+    };
+    draw();
+    body.querySelector("#clr").onclick=()=>{ pool.forEach(p=>p.used=false); built=[]; draw(); };
+    body.querySelector("#chk").onclick=function(){
+      const got=built.map(p=>p.w).join(" ").toLowerCase(), want=ans.join(" ").toLowerCase();
+      const fb=body.querySelector(".feedback"); this.disabled=true; body.querySelector("#clr").disabled=true;
+      B.querySelectorAll(".tile").forEach(t=>t.onclick=null); T.querySelectorAll(".tile").forEach(t=>t.onclick=null);
+      if(got===want){ B.classList.add("ok"); addPts(2); fb.className="feedback show good"; fb.innerHTML="✅ Perfect! +2"; miniBurst(B); }
+      else { B.classList.add("bad"); fb.className="feedback show wrong"; fb.innerHTML=`❌ Correct: <b>${it.ans}</b>`; }
+      const nb=document.createElement("button"); nb.className="btn alt mt"; nb.textContent=i<step.items.length-1?"Next sentence →":"Done ✔"; fb.after(nb);
+      nb.onclick=()=>{ i++; if(i<step.items.length) show(); else { bar.style.width="100%"; body.innerHTML=`<p style="font-weight:800">✔ Task complete.</p>`; next(); } };
+    };
+  };
+  show();
+ },
+
+ speed(card, step, next){
+  card.innerHTML=`<div style="text-align:center"><h3>⚡ Ready?</h3><p class="muted">${step.items.length} definitions · ${step.seconds} seconds · one click per question</p>
+    <button class="btn" id="st" style="font-size:22px;padding:16px 34px">GO!</button></div>`;
+  card.querySelector("#st").onclick=()=>{
+    const items=shuffle(step.items); let i=0, ok=0, left=step.seconds, over=false;
+    card.innerHTML=`<div class="timer" id="tm">${left}</div><div class="progress"><i></i></div><div id="body"></div>`;
+    const tm=card.querySelector("#tm"), body=card.querySelector("#body"), bar=card.querySelector(".progress i");
+    const end=()=>{ if(over) return; over=true; clearInterval(iv);
+      body.innerHTML=`<div class="stage-done"><div class="big">${ok>=12?"🏆":ok>=8?"🥈":"🥉"}</div><p style="font-size:24px;font-weight:900">${ok} / ${items.length} in ${step.seconds-left} s</p></div>`;
+      addPts(ok); if(ok>=10) confetti(120); next(); };
+    const iv=setInterval(()=>{ left--; tm.textContent=left; if(left<=10) tm.classList.add("low"); if(left<=0) end(); },1000);
+    const show=()=>{
+      if(i>=items.length) return end();
+      const it=items[i]; bar.style.width=(i/items.length*100)+"%";
+      const order=shuffle([0,1,2]);
+      body.innerHTML=`<div class="q" style="text-align:center">${it.q}</div><div class="opts three">${order.map(k=>`<button class="opt" data-k="${k}">${it.o[k]}</button>`).join("")}</div>`;
+      body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(over) return;
+        const good=+b.dataset.k===it.a; b.classList.add(good?"ok":"bad"); if(good) ok++;
+        body.querySelectorAll(".opt").forEach(x=>x.classList.add("lock"));
+        setTimeout(()=>{ i++; show(); }, good?250:600); });
+    };
+    show();
+  };
+ }
+};
+
+/* ============ FX ============ */
+const cv=document.getElementById("fx"), cx=cv.getContext("2d"); let parts=[], raf=null;
+function size(){ cv.width=innerWidth; cv.height=innerHeight; } size(); addEventListener("resize",size);
+function confetti(n){
+  const cols=["#d9412b","#f2a93b","#4c8c3a","#263238","#2e8b4e"];
+  for(let k=0;k<n;k++) parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,
+    s:Math.random()*7+4,c:cols[k%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.3,life:120});
+  if(!raf) loop();
+}
+function miniBurst(el){
+  const r=el.getBoundingClientRect(); const cols=["#f3a712","#2e9e5b","#e4572e"];
+  for(let k=0;k<14;k++) parts.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:(Math.random()-.5)*8,vy:-Math.random()*6-1,s:Math.random()*5+3,c:cols[k%3],r:0,vr:.2,life:45});
+  if(!raf) loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.r+=p.vr; p.life--;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.globalAlpha=Math.max(0,Math.min(1,p.life/30)); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); cx.restore(); });
+  parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);
+  raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,cv.width,cv.height),null);
+}
+
+intro();
+</script>
+</body>
+</html>
